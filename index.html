@@ -43,6 +43,7 @@
     const blocked=['笨蛋','垃圾','白痴','爛透','去死','廢物','輸定','沒用','失敗','閉嘴','滾','討厭'];
     const positiveWords=['加油','支持','相信','努力','勇敢','精彩','最棒','勝利','穩住','一起','享受','突破','拚','拼','熱血','團結','成功','必勝','守住','投進','做到','前進','堅持','超強','厲害','帥','棒','讚','鼓勵','衝','把握','期待','勝出','冠軍'];
     const ownerCredentials={username:'hsps6',password:'HSPS6'};
+    ['basketball-teams-v2','basketball-comments-v2','basketball-teams-v3','basketball-comments-v3'].forEach(key=>localStorage.removeItem(key));
     const introNumbers=Array.from({length:15},(_,index)=>String(601+index));
     const introSupport=Array(15).fill(0);
     const introColors=['#ef5a4f','#3466d1','#e6a329','#2ca178','#9b59b6','#1889a8','#d85c8d','#6e7f3f','#e17c2f','#4a72b8','#cf4b3b','#3466d1','#269b83','#4e79c8','#d25d73'];
@@ -53,15 +54,15 @@
     const classTeamSeed=introNumbers.filter(number=>!['604','612'].includes(number)).map(number=>({id:`class-${number}`,name:number,color:introColors[Number(number)-601],votes:0,img:teamImagePair(number)[0],label:`${number}隊伍圖`}));
     const seedTeams=[...finalistSeed,...classTeamSeed];
     const seedComments=[];
-    const storedTeams=JSON.parse(localStorage.getItem('basketball-teams-v3')||'null');
+    const storedTeams=JSON.parse(localStorage.getItem('basketball-teams-v4')||'null');
     let teams=Array.isArray(storedTeams)?storedTeams:[...seedTeams];
     if(Array.isArray(storedTeams)){seedTeams.forEach(team=>{if(team.name!=='待公布'&&!teams.some(item=>item.name===team.name))teams.push({...team})})}
     let selected=null;
     let ownerLoggedIn=localStorage.getItem('basketball-owner-session-v1')==='1';
-    let comments=JSON.parse(localStorage.getItem('basketball-comments-v3')||'null')||seedComments;
+    let comments=JSON.parse(localStorage.getItem('basketball-comments-v4')||'null')||seedComments;
     const $=s=>document.querySelector(s),max=()=>Math.max(...teams.map(t=>t.votes),1);
     const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    function save(){localStorage.setItem('basketball-teams-v3',JSON.stringify(teams));localStorage.setItem('basketball-comments-v3',JSON.stringify(comments))}
+    function save(){localStorage.setItem('basketball-teams-v4',JSON.stringify(teams));localStorage.setItem('basketball-comments-v4',JSON.stringify(comments))}
     function toast(t){$('#toast').textContent=t;$('#toast').hidden=false;setTimeout(()=>$('#toast').hidden=true,2600)}
     function playSound(id,volume=.45){const audio=$(id);if(!audio)return;audio.currentTime=0;audio.volume=volume;audio.play().catch(()=>{})}
     function launchConfetti(){const layer=$('#confettiLayer');if(!layer)return;layer.innerHTML='';const colors=['#ef5a4f','#f3b24a','#3466d1','#2ca178','#fff'];for(let i=0;i<72;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.left=`${Math.random()*100}%`;piece.style.background=colors[i%colors.length];piece.style.setProperty('--confetti-drift',`${(Math.random()-.5)*260}px`);piece.style.setProperty('--confetti-rotate',`${Math.round(Math.random()*1000-500)}deg`);piece.style.setProperty('--confetti-time',`${(1.4+Math.random()*1.4).toFixed(2)}s`);piece.style.setProperty('--confetti-delay',`${(Math.random()*.18).toFixed(2)}s`);layer.appendChild(piece)}setTimeout(()=>{layer.innerHTML=''},3600)}
